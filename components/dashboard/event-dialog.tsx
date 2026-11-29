@@ -55,7 +55,7 @@ export function EventDialog({
   kinds = CREATABLE_KINDS,
   title: dialogTitle = 'New entry',
   titlePlaceholder = 'Quarterly inspection',
-  notePlaceholder = 'Anything the contractor or tenant needs to know',
+  notePlaceholder = 'Anything the technician or tenant needs to know',
 }: {
   /** `YYYY-MM-DD` the entry will land on. */
   date: string

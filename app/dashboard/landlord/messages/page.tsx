@@ -1,9 +1,8 @@
 import { MessagesPanel } from '@/components/dashboard/messages-panel'
 import { PageBanner } from '@/components/dashboard/page-banner'
-import { SampleDataChip } from '@/components/dashboard/sample-data-notice'
 import { StatTiles, type Figure } from '@/components/dashboard/stat-tiles'
 import { TOPIC, awaitingReply, lastMessage } from '@/lib/dashboard/message-meta'
-import { IS_SAMPLE_DATA, sampleConversations } from '@/lib/dashboard/sample-data'
+import { sampleConversations } from '@/lib/dashboard/sample-data'
 
 /**
  * Messages.
@@ -61,9 +60,6 @@ export default function MessagesPage() {
         <div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <h1 className="text-2xl font-semibold tracking-tight text-foreground">Messages</h1>
-            {IS_SAMPLE_DATA ? (
-              <SampleDataChip detail="These conversations are placeholders for design review. No messaging endpoint exists yet, so nothing here was sent or received." />
-            ) : null}
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
             <span className="font-medium text-foreground tabular-nums">{owed.length}</span>{' '}

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { CreditCard, Plus } from "lucide-react"
+import { Icon } from "@/components/ui/icon"
 
 export function PaymentMethodForm() {
   const [showForm, setShowForm] = useState(false)
@@ -14,7 +14,7 @@ export function PaymentMethodForm() {
   if (!showForm) {
     return (
       <Button onClick={() => setShowForm(true)} className="w-full">
-        <Plus className="mr-2 h-4 w-4" />
+        <Icon name="Plus" className="mr-2 h-4 w-4" />
         Add Payment Method
       </Button>
     )
@@ -75,7 +75,7 @@ export function PaymentMethodForm() {
         )}
 
         <Button className="w-full">
-          <CreditCard className="mr-2 h-4 w-4" />
+          <Icon name="CreditCard" className="mr-2 h-4 w-4" />
           Add {paymentType === "card" ? "Card" : "Mpesa"}
         </Button>
       </div>

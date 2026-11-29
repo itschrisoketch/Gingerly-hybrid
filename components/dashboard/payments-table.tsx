@@ -368,7 +368,7 @@ function StatusFilter({
 function EmptyState({ onReset }: { onReset: () => void }) {
   return (
     <div className="flex flex-col items-center gap-2 px-6 py-12 text-center">
-      <Icon name="CreditCard" className="h-6 w-6 text-muted-foreground" />
+      <Icon name="Wallet" className="h-6 w-6 text-muted-foreground" />
       <p className="font-medium text-foreground">Nothing matches these filters</p>
       <p className="max-w-[40ch] text-sm text-muted-foreground">
         Tenant, unit, property and M-Pesa code are all searched.

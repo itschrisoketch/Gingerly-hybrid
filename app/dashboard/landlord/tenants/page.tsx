@@ -6,13 +6,11 @@ import {
 } from '@/components/ui/avatar'
 import { DateCheck } from '@/components/dashboard/date-check'
 import { PageBanner } from '@/components/dashboard/page-banner'
-import { SampleDataChip } from '@/components/dashboard/sample-data-notice'
 import { StatTiles, type Figure } from '@/components/dashboard/stat-tiles'
 import { TenantsTable } from '@/components/dashboard/tenants-table'
 import { TenantOnboardingModal } from '@/components/dashboard/tenant-onboarding-modal'
 import { formatKes, initials, isValidIsoDate } from '@/lib/format'
 import {
-  IS_SAMPLE_DATA,
   sampleCollection,
   sampleProperties,
   sampleTenants,
@@ -77,7 +75,7 @@ export default async function TenantsPage({
     {
       label: 'Rent collected',
       value: formatKes(collected),
-      icon: 'CreditCard',
+      icon: 'Wallet',
       compact: true,
     },
     {
@@ -95,7 +93,6 @@ export default async function TenantsPage({
         <div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <h1 className="text-2xl font-semibold tracking-tight text-foreground">Tenants</h1>
-            {IS_SAMPLE_DATA ? <SampleDataChip detail="These tenants are placeholders for design review. No tenants endpoint exists yet, so none of these people, contacts or balances are real." /> : null}
           </div>
           {/* The one line of context that matters, stated once: how many people,
               where, and how much of their rent is still out. */}

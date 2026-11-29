@@ -341,8 +341,8 @@ function SearchField({
         type="search"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="Search job, tenant or contractor"
-        aria-label="Search maintenance by job, tenant, property or contractor"
+        placeholder="Search job, tenant or technician"
+        aria-label="Search maintenance by job, tenant, property or technician"
         className="h-10 w-full rounded-lg border border-border bg-card pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
       />
     </div>
@@ -459,7 +459,7 @@ function EmptyState({ onReset }: { onReset: () => void }) {
       <Icon name="Wrench" className="h-6 w-6 text-muted-foreground" />
       <p className="font-medium text-foreground">Nothing matches these filters</p>
       <p className="max-w-[40ch] text-sm text-muted-foreground">
-        Job, tenant, property and contractor are all searched.
+        Job, tenant, property and technician are all searched.
       </p>
       <button
         type="button"

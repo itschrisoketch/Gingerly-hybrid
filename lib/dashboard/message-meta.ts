@@ -11,7 +11,7 @@ export const TOPIC: Record<
   { label: string; icon: IconName; tone: StatusTone }
 > = {
   maintenance: { label: 'Maintenance', icon: 'Wrench', tone: 'warning' },
-  payment: { label: 'Payment', icon: 'CreditCard', tone: 'info' },
+  payment: { label: 'Payment', icon: 'Wallet', tone: 'info' },
   lease: { label: 'Lease', icon: 'FileText', tone: 'progress' },
   general: { label: 'General', icon: 'MessageSquare', tone: 'neutral' },
 }

@@ -3,6 +3,7 @@
 import * as React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
+import { Icon } from '@/components/ui/icon'
 
 /**
  * Expanding composer with image attachments and voice dictation.
@@ -45,60 +46,23 @@ export interface Attachment {
 }
 
 function ArrowUpIcon() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-      <path
-        d="M7 12V2M7 2L2.5 6.5M7 2L11.5 6.5"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
+  return <Icon name="ArrowUp" className="h-3 w-3" />
 }
 
 function MicIcon() {
-  return (
-    <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-      <rect x="5" y="1" width="4" height="7" rx="2" stroke="currentColor" strokeWidth="1.5" />
-      <path
-        d="M2.75 6.5V7a4.25 4.25 0 0 0 8.5 0v-.5M7 11.25V13"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    </svg>
-  )
+  return <Icon name="Mic" className="h-[13px] w-[13px]" />
 }
 
 function StopIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-      <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" fill="currentColor" />
-    </svg>
-  )
+  return <Icon name="Stop" className="h-3.5 w-3.5" />
 }
 
 function PlusIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-      <path d="M7 2.5V11.5M2.5 7H11.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  )
+  return <Icon name="Plus" className="h-3.5 w-3.5" />
 }
 
 function CloseIcon() {
-  return (
-    <svg width="9" height="9" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-      <path
-        d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
-  )
+  return <Icon name="X" className="h-[9px] w-[9px]" />
 }
 
 /** True when the viewer has asked for less motion. */

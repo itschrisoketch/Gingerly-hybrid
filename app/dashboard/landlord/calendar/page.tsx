@@ -1,6 +1,5 @@
 import { MonthCalendar } from '@/components/dashboard/month-calendar'
 import { PageBanner } from '@/components/dashboard/page-banner'
-import { SampleDataChip } from '@/components/dashboard/sample-data-notice'
 import { StatTiles, type Figure } from '@/components/dashboard/stat-tiles'
 import {
   eventsWithin,
@@ -8,7 +7,7 @@ import {
   type EventKind,
 } from '@/lib/dashboard/calendar-events'
 import { formatKes } from '@/lib/format'
-import { IS_SAMPLE_DATA, sampleProperties } from '@/lib/dashboard/sample-data'
+import { sampleProperties } from '@/lib/dashboard/sample-data'
 
 /**
  * Calendar.
@@ -41,7 +40,7 @@ export default function CalendarPage() {
   // The week's makeup, phrased as a list rather than four separate numbers —
   // "2 contractor visits and a lease ending" is the sentence an agent would say.
   const WORDS: Record<string, [one: string, many: string]> = {
-    visit: ['contractor visit', 'contractor visits'],
+    visit: ['technician visit', 'technician visits'],
     inspection: ['inspection', 'inspections'],
     meeting: ['meeting', 'meetings'],
     viewing: ['viewing', 'viewings'],
@@ -79,9 +78,6 @@ export default function CalendarPage() {
         <div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <h1 className="text-2xl font-semibold tracking-tight text-foreground">Calendar</h1>
-            {IS_SAMPLE_DATA ? (
-              <SampleDataChip detail="Every date here is derived from placeholder tenants, payments and maintenance for design review. No calendar endpoint exists yet." />
-            ) : null}
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
             <span className="font-medium text-foreground tabular-nums">{week.length}</span>{' '}

@@ -354,6 +354,11 @@ check('the unit has at least one room of each kind',
 check('the floor is not below ground', tenancy.floor >= 0 ? 1 : 0, 1)
 check('every amenity says when it can be used',
   tenancy.amenities.filter((a) => !a.name?.trim() || !a.access?.trim()).length, 0)
+check('every utility bill is (current - previous) × rate, for a utility on the tenancy',
+  (tenancy.utilityBills ?? []).filter((b) => {
+    const u = (tenancy.utilities ?? []).find((x) => x.name === b.utility)
+    return !u || u.billing !== 'metered' || b.current < b.previous || b.amount !== (b.current - b.previous) * u.rate
+  }).length, 0)
 check('amenity names unique', new Set(tenancy.amenities.map((a) => a.name)).size, tenancy.amenities.length)
 
 if (failures.length > 0) {

@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
-import { CheckCircle, Clock, CreditCard } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { Icon } from "@/components/ui/icon"
 
 export function PaymentHistory() {
   const payments = [
@@ -46,19 +46,19 @@ export function PaymentHistory() {
     switch (status) {
       case "completed":
         return {
-          icon: CheckCircle,
+          icon: "CheckCircle" as const,
           label: "Paid",
           className: "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 border-green-200",
         }
       case "pending":
         return {
-          icon: Clock,
+          icon: "Clock" as const,
           label: "Pending",
           className: "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400 border-orange-200",
         }
       default:
         return {
-          icon: Clock,
+          icon: "Clock" as const,
           label: "Unknown",
           className: "bg-gray-100 text-gray-700 dark:bg-gray-900/30 dark:text-gray-400 border-gray-200",
         }
@@ -69,7 +69,7 @@ export function PaymentHistory() {
     <div className="space-y-3">
       {payments.map((payment) => {
         const statusConfig = getStatusConfig(payment.status)
-        const StatusIcon = statusConfig.icon
+        const statusIcon = statusConfig.icon
 
         return (
           <Card
@@ -80,7 +80,7 @@ export function PaymentHistory() {
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
                   <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-navy-500 text-white flex items-center justify-center flex-shrink-0">
-                    <CreditCard className="h-5 w-5 sm:h-6 sm:w-6" />
+                    <Icon name="Wallet" className="h-5 w-5 sm:h-6 sm:w-6" />
                   </div>
                   <div className="space-y-1 min-w-0">
                     <p className="font-semibold text-sm sm:text-base text-navy-600 truncate">
@@ -103,7 +103,7 @@ export function PaymentHistory() {
                     "flex items-center gap-1.5 px-2 sm:px-3 py-0.5 sm:py-1 font-semibold border text-xs rounded-full",
                     statusConfig.className
                   )}>
-                    <StatusIcon className="h-3 w-3" />
+                    <Icon name={statusIcon} className="h-3 w-3" />
                     {statusConfig.label}
                   </Badge>
                 </div>

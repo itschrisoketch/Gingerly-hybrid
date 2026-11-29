@@ -172,7 +172,7 @@ Follow this pattern for new pages with data fetching.
 
 1. Create page in appropriate role directory: `app/dashboard/[landlord|tenant]/[page-name]/page.tsx`
 2. Add navigation link to sidebar: `components/dashboard/sidebar.tsx` (landlordLinks or tenantLinks array)
-3. Import required icon from `lucide-react`
+3. Use the `Icon` component (Material Symbols) — add the name to `lib/icons/icon-map.ts` if it is missing
 4. Follow existing card layout patterns for consistency
 5. Add loading.tsx if the page will fetch data
 
@@ -194,12 +194,16 @@ Follow this pattern for new pages with data fetching.
 
 ### Adding Icons
 
-Import from `lucide-react`:
+All icons are **Google Material Symbols**, rendered through the `Icon` component (no `lucide-react` — it has been removed):
 ```typescript
-import { Building2, Users, CreditCard } from "lucide-react"
+import { Icon } from "@/components/ui/icon"
+
+<Icon name="CreditCard" className="h-4 w-4" />
 ```
 
-All icons should use consistent sizing (`h-5 w-5` for standard, `h-4 w-4` for small).
+`name` is a key of `lib/icons/icon-map.ts`, which maps it to a Material Symbols name (prefer the `-outline-rounded` variants). To add an icon, add it to the map, then run `pnpm generate:icons` and `pnpm verify:icons`. If `npx shadcn add` brings in a `lucide-react` import, swap it for `Icon`.
+
+All icons should use consistent sizing (`h-5 w-5` for standard, `h-4 w-4` for small). Brand marks (Google, Apple, M-Pesa logos) stay as their official artwork.
 
 ## Important Notes
 

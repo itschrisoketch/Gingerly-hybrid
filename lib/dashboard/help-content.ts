@@ -112,7 +112,7 @@ export interface ProductLink {
   label: string
   description: string
   href: string
-  icon: 'Building2' | 'Users' | 'CreditCard' | 'Wrench' | 'FileText' | 'Settings'
+  icon: 'Building2' | 'Users' | 'Wallet' | 'Wrench' | 'FileText' | 'Settings'
 }
 
 /**
@@ -143,12 +143,12 @@ export const PRODUCT_LINKS: ProductLink[] = [
     label: 'Payments',
     description: 'Every payment with its method and status, and who is late.',
     href: '/dashboard/landlord/payments',
-    icon: 'CreditCard',
+    icon: 'Wallet',
   },
   {
     id: 'maintenance',
     label: 'Maintenance',
-    description: 'Jobs tenants have raised, and the contractor visits booked for them.',
+    description: 'Jobs tenants have raised, and the technician visits booked for them.',
     href: '/dashboard/landlord/maintenance',
     icon: 'Wrench',
   },
@@ -234,9 +234,9 @@ export const TENANT_ANSWERS: HelpAnswer[] = [
   {
     id: 't-visit',
     topic: 'Repairs',
-    question: 'When is the contractor coming?',
+    question: 'When is the technician coming?',
     answer:
-      'Once a visit is booked it is on Maintenance and on your Calendar, with the firm and the time. Somebody needs to be in to let them in — if the day does not work, tell your agent rather than the contractor, because the booking is theirs to move.',
+      'Once a visit is booked it is on Maintenance and on your Calendar, with the firm and the time. Somebody needs to be in to let them in — if the day does not work, tell your agent rather than the technician, because the booking is theirs to move.',
   },
   {
     id: 't-emergency',
@@ -289,7 +289,7 @@ export const TENANT_LINKS: ProductLink[] = [
     label: 'Payments',
     description: 'Every month you have paid, the method and the reference.',
     href: '/dashboard/tenant/payments',
-    icon: 'CreditCard',
+    icon: 'Wallet',
   },
   {
     id: 'maintenance',

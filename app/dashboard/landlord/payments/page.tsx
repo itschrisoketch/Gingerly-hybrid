@@ -1,11 +1,9 @@
 import { PageBanner } from '@/components/dashboard/page-banner'
 import { PaymentsTable } from '@/components/dashboard/payments-table'
 import { isPaymentFilter } from '@/lib/dashboard/payment-filters'
-import { SampleDataChip } from '@/components/dashboard/sample-data-notice'
 import { StatTiles, type Figure } from '@/components/dashboard/stat-tiles'
 import { formatKes } from '@/lib/format'
 import {
-  IS_SAMPLE_DATA,
   sampleCollection,
   samplePayments,
 } from '@/lib/dashboard/sample-data'
@@ -47,9 +45,6 @@ export default async function PaymentsPage({
         <div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <h1 className="text-2xl font-semibold tracking-tight text-foreground">Payments</h1>
-            {IS_SAMPLE_DATA ? (
-              <SampleDataChip detail="This ledger is a placeholder for design review. No payments endpoint exists yet, so no money, reference or tenant here is real." />
-            ) : null}
           </div>
           {/* Where collection stands, stated once. */}
           <p className="mt-1 text-sm text-muted-foreground">

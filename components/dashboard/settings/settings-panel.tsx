@@ -53,7 +53,7 @@ const TABS: { value: string; label: string; icon: IconName }[] = [
   { value: 'profile', label: 'Profile', icon: 'User' },
   { value: 'business', label: 'Business', icon: 'Briefcase' },
   { value: 'notifications', label: 'Notifications', icon: 'Bell' },
-  { value: 'banking', label: 'Banking', icon: 'CreditCard' },
+  { value: 'banking', label: 'Banking', icon: 'Wallet' },
   { value: 'security', label: 'Security', icon: 'Lock' },
   { value: 'integrations', label: 'Integrations', icon: 'Zap' },
 ]
@@ -301,7 +301,7 @@ export function SettingsPanel() {
         <SettingsSection
           title="Payout account"
           description="Where collected rent is settled."
-          icon="CreditCard"
+          icon="Wallet"
           connected={false}
           unavailableReason="These fields are read-only because the merchant update endpoint does not accept them. The API does have /bank-accounts (add, update, remove, list) — this tab is simply not wired to it yet."
           footer={

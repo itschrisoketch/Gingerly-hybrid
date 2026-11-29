@@ -49,14 +49,14 @@ const TABS: { value: string; label: string; icon: IconName }[] = [
   { value: 'profile', label: 'Profile', icon: 'User' },
   { value: 'tenancy', label: 'Tenancy', icon: 'Home' },
   { value: 'notifications', label: 'Notifications', icon: 'Bell' },
-  { value: 'payment', label: 'Payment', icon: 'CreditCard' },
+  { value: 'payment', label: 'Payment', icon: 'Wallet' },
   { value: 'security', label: 'Security', icon: 'Lock' },
 ]
 
 const NOTIFICATIONS = [
   { id: 'rent-due', label: 'Rent reminders', description: 'Before your rent falls due.' },
   { id: 'receipt', label: 'Payment confirmed', description: 'When a payment goes through.' },
-  { id: 'visit', label: 'Contractor visits', description: 'When a visit is booked or changed.' },
+  { id: 'visit', label: 'Technician visits', description: 'When a visit is booked or changed.' },
   { id: 'messages', label: 'Messages', description: 'When your agent writes to you.' },
   { id: 'lease', label: 'Lease reminders', description: 'Sixty days before your lease ends.' },
 ]
@@ -263,7 +263,7 @@ export function TenantSettingsPanel({
         <SettingsSection
           title="How you pay"
           description="The methods your rent has arrived by."
-          icon="CreditCard"
+          icon="Wallet"
           connected={false}
           unavailableReason="The API stores no payment method for a tenant — rent is sent to your agent directly, so there is nothing saved here to change."
           footer={
