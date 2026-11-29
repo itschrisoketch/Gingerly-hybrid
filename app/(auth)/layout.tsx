@@ -2,7 +2,7 @@ import { AuthBrandPanel } from '@/components/auth/auth-brand-panel'
 import { Wordmark } from '@/components/wordmark'
 
 /**
- * Shell for /login, /signup and /verify-account.
+ * Shell for /login, /signup, /verify-account and /forgot-password.
  *
  * `data-brand-font` is load-bearing, not decorative: globals.css sets an
  * explicit `font-family: var(--font-sans)` on h1-h6, p, a, span, div, input and
