@@ -32,6 +32,21 @@ const LANDLORD_LINKS: SidebarLinkItem[] = [
   { label: 'Help', href: '/dashboard/landlord/help', icon: 'HelpCircle' },
 ]
 
+/**
+ * The agency console: one level above the landlord dashboard, for whoever runs
+ * the agency rather than an agent working a book. Its own route rather than a
+ * mode of the landlord one, because the reader and the question are different —
+ * not "who has not paid" but "which of my agents, landlords and tenants needs
+ * me, and what did the agency earn".
+ */
+const AGENCY_LINKS: SidebarLinkItem[] = [
+  { label: 'Console', href: '/dashboard/agency', icon: 'LayoutDashboard' },
+  { label: 'Agents', href: '/dashboard/agency/agents', icon: 'Briefcase' },
+  { label: 'Landlords', href: '/dashboard/agency/landlords', icon: 'Building2' },
+  { label: 'Tenants', href: '/dashboard/agency/tenants', icon: 'Users' },
+  { label: 'Earnings', href: '/dashboard/agency/earnings', icon: 'BarChart3' },
+]
+
 const TENANT_LINKS: SidebarLinkItem[] = [
   { label: 'Home', href: '/dashboard/tenant', icon: 'LayoutDashboard' },
   { label: 'My unit', href: '/dashboard/tenant/home', icon: 'Home' },
@@ -68,8 +83,17 @@ export function DashboardSidebar() {
   const { isMobile, setIsOpen } = useSidebar()
   const { user, logout } = useAuth()
 
-  const isLandlord = pathname.includes('/landlord')
-  const links = isLandlord ? LANDLORD_LINKS : TENANT_LINKS
+  // Agency first: `/dashboard/agency/landlords` contains "/landlord", so the
+  // landlord test alone would hand the agency console the landlord's links.
+  // Agency first: `/dashboard/agency/landlords` contains "/landlord", so the
+  // landlord test alone would hand the agency console the landlord's links.
+  const role = pathname.startsWith('/dashboard/agency')
+    ? 'agency'
+    : pathname.includes('/landlord')
+      ? 'landlord'
+      : 'tenant'
+  const links =
+    role === 'agency' ? AGENCY_LINKS : role === 'landlord' ? LANDLORD_LINKS : TENANT_LINKS
 
   const name = displayName(user)
   const closeOnMobile = () => {
@@ -104,7 +128,7 @@ export function DashboardSidebar() {
 
         <SidebarFooter
           name={name}
-          isLandlord={isLandlord}
+          role={role}
           onLogout={handleLogout}
         />
       </SidebarBody>
@@ -144,11 +168,11 @@ function SidebarHeader() {
 
 function SidebarFooter({
   name,
-  isLandlord,
+  role,
   onLogout,
 }: {
   name: string | null
-  isLandlord: boolean
+  role: 'agency' | 'landlord' | 'tenant'
   onLogout: () => void
 }) {
   const { expanded } = React.useContext(SidebarCtx)
@@ -182,7 +206,7 @@ function SidebarFooter({
                 {name ?? 'Signed in'}
               </span>
               <span className="truncate text-xs text-muted-foreground">
-                {isLandlord ? 'Landlord' : 'Tenant'}
+                {role === 'agency' ? 'Agency' : role === 'landlord' ? 'Landlord' : 'Tenant'}
               </span>
             </motion.span>
           ) : null}
