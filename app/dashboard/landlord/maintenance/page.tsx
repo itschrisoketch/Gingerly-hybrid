@@ -1,13 +1,12 @@
 import { MaintenanceTable } from '@/components/dashboard/maintenance-table'
 import { PageBanner } from '@/components/dashboard/page-banner'
-import { SampleDataChip } from '@/components/dashboard/sample-data-notice'
 import { StatTiles, type Figure } from '@/components/dashboard/stat-tiles'
 import {
   daysBetween,
   isOpenStatus,
   isStatusFilter,
 } from '@/lib/dashboard/maintenance-meta'
-import { IS_SAMPLE_DATA, sampleMaintenance } from '@/lib/dashboard/sample-data'
+import { sampleMaintenance } from '@/lib/dashboard/sample-data'
 
 /**
  * Maintenance.
@@ -84,9 +83,6 @@ export default async function MaintenancePage({
             <h1 className="text-2xl font-semibold tracking-tight text-foreground">
               Maintenance
             </h1>
-            {IS_SAMPLE_DATA ? (
-              <SampleDataChip detail="These jobs are placeholders for design review. No maintenance endpoint exists yet, so no request, tenant or contractor here is real." />
-            ) : null}
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
             <span className="font-medium text-foreground tabular-nums">{live.length}</span>{' '}
@@ -105,7 +101,7 @@ export default async function MaintenancePage({
           title={
             <>
               {unassigned.length} {unassigned.length === 1 ? 'job has' : 'jobs have'} no
-              contractor yet
+              technician yet
             </>
           }
           description={

@@ -1,9 +1,6 @@
 import { CalendarWorkspace } from '@/components/dashboard/calendar/calendar-workspace'
 import { PageBanner } from '@/components/dashboard/page-banner'
-import { SampleDataChip } from '@/components/dashboard/sample-data-notice'
 import { StatTiles, type Figure } from '@/components/dashboard/stat-tiles'
-import { formatKes } from '@/lib/format'
-import { IS_SAMPLE_DATA } from '@/lib/dashboard/sample-data'
 import {
   KIND,
   byDateThenTime,
@@ -12,7 +9,7 @@ import {
   tenancyEvents,
   TENANT_CREATABLE_KINDS,
 } from '@/lib/dashboard/calendar-events'
-import { formatFullDate, me, myJobs } from '@/lib/dashboard/tenant-view'
+import { amountDueFor, formatFullDate, me, money, myJobs } from '@/lib/dashboard/tenant-view'
 
 /**
  * The tenant's diary.
@@ -27,7 +24,7 @@ import { formatFullDate, me, myJobs } from '@/lib/dashboard/tenant-view'
  *
  * The page it replaces listed four hardcoded entries, one of them a visit from
  * Mike Johnson, and had no month grid at all. These events are derived from
- * Grace's own records — her rent on her due day, her booked contractor, her
+ * Grace's own records — her rent on her due day, her booked technician, her
  * move-in and her lease end — so the diary cannot drift from the tenancy.
  *
  * Her rent falls on the 1st. The agent's calendar puts rent on the 5th, which is
@@ -39,16 +36,22 @@ import { formatFullDate, me, myJobs } from '@/lib/dashboard/tenant-view'
 /** The diary is drawn relative to this, so server and client agree. */
 const TODAY = '2026-09-21'
 const WEEK = 7
+/** On review: the tenant diary shows only what falls due in the next 30 days. */
+const WINDOW_DAYS = 30
 
 export default function TenantCalendarPage() {
-  const events = tenancyEvents({
+  const allEvents = tenancyEvents({
     unit: me.unit,
     property: me.property,
     rent: me.rent,
     moveIn: me.moveIn,
     leaseEnd: me.leaseEnd,
     jobs: myJobs,
+    amountFor: (period) => amountDueFor(period).total,
   })
+
+  // Today through today + 30, inclusive (eventsWithin's end is exclusive).
+  const events = eventsWithin(allEvents, TODAY, WINDOW_DAYS + 1)
 
   const upcoming = events.filter((e) => e.date >= TODAY).sort(byDateThenTime)
   const thisWeek = eventsWithin(events, TODAY, WEEK)
@@ -61,16 +64,16 @@ export default function TenantCalendarPage() {
     {
       label: 'Next rent',
       value: nextRent ? formatFullDate(nextRent.date).replace(/ \d{4}$/, '') : '—',
-      icon: 'CreditCard',
+      icon: 'Wallet',
       compact: true,
     },
     {
-      label: 'Contractor due',
+      label: 'Technician due',
       value: nextVisit ? formatFullDate(nextVisit.date).replace(/ \d{4}$/, '') : 'None booked',
       icon: 'Wrench',
       compact: true,
     },
-    { label: 'Ahead of you', value: String(upcoming.length), icon: 'List' },
+    { label: 'Next 30 days', value: String(upcoming.length), icon: 'List' },
   ]
 
   return (
@@ -78,13 +81,10 @@ export default function TenantCalendarPage() {
       <header>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">Calendar</h1>
-          {IS_SAMPLE_DATA ? (
-            <SampleDataChip detail="This diary is derived from placeholder tenancy records for design review. No calendar endpoint exists yet, so nothing here is a real booking." />
-          ) : null}
         </div>
         <p className="mt-1 text-sm text-muted-foreground">
-          Everything dated on {me.unit}, {me.property} &middot;{' '}
-          <span className="tabular-nums">{thisWeek.length}</span> in the next seven days
+          What is due on {me.unit}, {me.property} in the next {WINDOW_DAYS} days &middot;{' '}
+          <span className="tabular-nums">{thisWeek.length}</span> this week
         </p>
       </header>
 
@@ -98,7 +98,7 @@ export default function TenantCalendarPage() {
           description={
             <>
               {formatFullDate(next.date)} &middot; {formatEventTime(next.time)}
-              {next.amount ? <> &middot; {formatKes(next.amount)}</> : null}
+              {next.amount ? <> &middot; {money(next.amount)}</> : null}
               {next.detail ? <> &middot; {next.detail}</> : null}
             </>
           }

@@ -1,9 +1,7 @@
 import { PageBanner } from '@/components/dashboard/page-banner'
-import { SampleDataChip } from '@/components/dashboard/sample-data-notice'
 import { StatTiles, type Figure } from '@/components/dashboard/stat-tiles'
 import { TenantDocuments } from '@/components/dashboard/tenant/tenant-documents'
 import { Icon } from '@/components/ui/icon'
-import { IS_SAMPLE_DATA } from '@/lib/dashboard/sample-data'
 import { formatBytes } from '@/lib/dashboard/document-meta'
 import { daysBetween, formatFullDate, me, myDocuments } from '@/lib/dashboard/tenant-view'
 
@@ -54,9 +52,6 @@ export default function TenantDocumentsPage() {
       <header>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">Documents</h1>
-          {IS_SAMPLE_DATA ? (
-            <SampleDataChip detail="These files are placeholders for design review. No document store is connected yet, so nothing here can be opened, downloaded or shared." />
-          ) : null}
         </div>
         <p className="mt-1 text-sm text-muted-foreground">
           Filed against {me.unit}, {me.property} &middot;{' '}

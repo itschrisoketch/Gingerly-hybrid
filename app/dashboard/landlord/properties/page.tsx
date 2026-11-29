@@ -1,11 +1,9 @@
 import { PageBanner } from '@/components/dashboard/page-banner'
 import { PropertyModal } from '@/components/dashboard/property-modal'
 import { PropertiesTable } from '@/components/dashboard/properties-table'
-import { SampleDataChip } from '@/components/dashboard/sample-data-notice'
 import { StatTiles, type Figure } from '@/components/dashboard/stat-tiles'
 import { formatKes } from '@/lib/format'
 import {
-  IS_SAMPLE_DATA,
   sampleCollection,
   sampleProperties,
 } from '@/lib/dashboard/sample-data'
@@ -41,7 +39,7 @@ export default function PropertiesPage() {
       icon: 'Home',
       ratio: { current: occupied, total: units },
     },
-    { label: 'Rent due', value: formatKes(rentDue), icon: 'CreditCard', compact: true },
+    { label: 'Rent due', value: formatKes(rentDue), icon: 'Wallet', compact: true },
     { label: 'Units late', value: String(unitsLate), icon: 'AlertTriangle' },
   ]
 
@@ -52,7 +50,6 @@ export default function PropertiesPage() {
         <div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <h1 className="text-2xl font-semibold tracking-tight text-foreground">Properties</h1>
-            {IS_SAMPLE_DATA ? <SampleDataChip detail="This portfolio is a placeholder for design review. No properties endpoint exists yet, so nothing here reflects real accounts." /> : null}
           </div>
           {/* The scope of the portfolio, stated once, rather than a panel of its
               own. The gap belongs to the banner below. */}

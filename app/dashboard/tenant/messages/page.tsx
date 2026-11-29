@@ -1,10 +1,9 @@
 import { PageBanner } from '@/components/dashboard/page-banner'
-import { SampleDataChip } from '@/components/dashboard/sample-data-notice'
 import { StatTiles, type Figure } from '@/components/dashboard/stat-tiles'
 import { TenantThread } from '@/components/dashboard/tenant/tenant-thread'
 import { Icon } from '@/components/ui/icon'
 import Link from 'next/link'
-import { IS_SAMPLE_DATA, sampleConversations } from '@/lib/dashboard/sample-data'
+import { sampleConversations } from '@/lib/dashboard/sample-data'
 import { TOPIC, lastMessage } from '@/lib/dashboard/message-meta'
 import { me, tenancy } from '@/lib/dashboard/tenant-view'
 import { cn } from '@/lib/utils'
@@ -70,9 +69,6 @@ export default function TenantMessagesPage() {
       <header>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">Messages</h1>
-          {IS_SAMPLE_DATA ? (
-            <SampleDataChip detail="This thread is a placeholder for design review. No messaging endpoint exists yet, so nothing sent from here reaches anybody." />
-          ) : null}
         </div>
         <p className="mt-1 text-sm text-muted-foreground">
           You and {tenancy.agent.name} about {me.unit}, {me.property}
@@ -203,18 +199,18 @@ export default function TenantMessagesPage() {
 
 /** Where a question belongs when it is not really a message. Every one of these
  *  screens exists and does the thing described. */
-const ROUTES: { href: string; label: string; detail: string; icon: 'Wrench' | 'CreditCard' | 'FileText' }[] = [
+const ROUTES: { href: string; label: string; detail: string; icon: 'Wrench' | 'Wallet' | 'FileText' }[] = [
   {
     href: '/dashboard/tenant/maintenance',
     label: 'Something is broken',
-    detail: 'Raise it as a request so it is tracked and a contractor can be booked.',
+    detail: 'Raise it as a request so it is tracked and a technician can be booked.',
     icon: 'Wrench',
   },
   {
     href: '/dashboard/tenant/payments',
     label: 'A payment question',
     detail: 'Check the reference and status of every month you have paid.',
-    icon: 'CreditCard',
+    icon: 'Wallet',
   },
   {
     href: '/dashboard/tenant/documents',

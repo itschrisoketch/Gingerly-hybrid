@@ -22,7 +22,7 @@ const LANDLORD_LINKS: SidebarLinkItem[] = [
   { label: 'Home', href: '/dashboard/landlord', icon: 'LayoutDashboard' },
   { label: 'Properties', href: '/dashboard/landlord/properties', icon: 'Building2' },
   { label: 'Tenants', href: '/dashboard/landlord/tenants', icon: 'Users' },
-  { label: 'Payments', href: '/dashboard/landlord/payments', icon: 'CreditCard' },
+  { label: 'Payments', href: '/dashboard/landlord/payments', icon: 'Wallet' },
   { label: 'Analytics', href: '/dashboard/landlord/analytics', icon: 'PieChart' },
   { label: 'Maintenance', href: '/dashboard/landlord/maintenance', icon: 'Wrench' },
   { label: 'Calendar', href: '/dashboard/landlord/calendar', icon: 'CalendarDays' },
@@ -35,7 +35,7 @@ const LANDLORD_LINKS: SidebarLinkItem[] = [
 const TENANT_LINKS: SidebarLinkItem[] = [
   { label: 'Home', href: '/dashboard/tenant', icon: 'LayoutDashboard' },
   { label: 'My unit', href: '/dashboard/tenant/home', icon: 'Home' },
-  { label: 'Payments', href: '/dashboard/tenant/payments', icon: 'CreditCard' },
+  { label: 'Payments', href: '/dashboard/tenant/payments', icon: 'Wallet' },
   { label: 'Maintenance', href: '/dashboard/tenant/maintenance', icon: 'Wrench' },
   { label: 'Calendar', href: '/dashboard/tenant/calendar', icon: 'CalendarDays' },
   { label: 'Messages', href: '/dashboard/tenant/messages', icon: 'MessageSquare' },

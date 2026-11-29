@@ -11,7 +11,7 @@ import type { IconName } from '@/lib/icons/icon-map'
 
 export const CATEGORY: Record<DocumentCategory, { label: string; icon: IconName }> = {
   legal: { label: 'Legal', icon: 'Shield' },
-  finance: { label: 'Finance', icon: 'CreditCard' },
+  finance: { label: 'Finance', icon: 'Wallet' },
   tenant: { label: 'Tenant records', icon: 'Users' },
   property: { label: 'Property', icon: 'Building2' },
   marketing: { label: 'Marketing', icon: 'Camera' },

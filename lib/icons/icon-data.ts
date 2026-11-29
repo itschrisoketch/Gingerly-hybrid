@@ -27,6 +27,7 @@ import CheckCircleOutlineRoundedIcon from '@iconify-icons/material-symbols/check
 import CheckOutlineRoundedIcon from '@iconify-icons/material-symbols/check-outline-rounded'
 import ChevronLeftOutlineRoundedIcon from '@iconify-icons/material-symbols/chevron-left-outline-rounded'
 import ChevronRightOutlineRoundedIcon from '@iconify-icons/material-symbols/chevron-right-outline-rounded'
+import CircleIcon from '@iconify-icons/material-symbols/circle'
 import CircleOutlineRoundedIcon from '@iconify-icons/material-symbols/circle-outline-rounded'
 import CloseOutlineRoundedIcon from '@iconify-icons/material-symbols/close-outline-rounded'
 import ContentCopyOutlineRoundedIcon from '@iconify-icons/material-symbols/content-copy-outline-rounded'
@@ -59,6 +60,7 @@ import LockOutlineRoundedIcon from '@iconify-icons/material-symbols/lock-outline
 import LogoutOutlineRoundedIcon from '@iconify-icons/material-symbols/logout-outline-rounded'
 import MailOutlineRoundedIcon from '@iconify-icons/material-symbols/mail-outline-rounded'
 import MenuOutlineRoundedIcon from '@iconify-icons/material-symbols/menu-outline-rounded'
+import MicOutlineRoundedIcon from '@iconify-icons/material-symbols/mic-outline-rounded'
 import MonitorOutlineRoundedIcon from '@iconify-icons/material-symbols/monitor-outline-rounded'
 import MonitoringOutlineRoundedIcon from '@iconify-icons/material-symbols/monitoring-outline-rounded'
 import MoodOutlineRoundedIcon from '@iconify-icons/material-symbols/mood-outline-rounded'
@@ -82,6 +84,7 @@ import ShieldOutlineRoundedIcon from '@iconify-icons/material-symbols/shield-out
 import ShowChartOutlineRoundedIcon from '@iconify-icons/material-symbols/show-chart-outline-rounded'
 import SmartphoneOutlineIcon from '@iconify-icons/material-symbols/smartphone-outline'
 import StarOutlineRoundedIcon from '@iconify-icons/material-symbols/star-outline-rounded'
+import StopRoundedIcon from '@iconify-icons/material-symbols/stop-rounded'
 import TagOutlineRoundedIcon from '@iconify-icons/material-symbols/tag-outline-rounded'
 import TargetOutlineRoundedIcon from '@iconify-icons/material-symbols/target-outline-rounded'
 import ThermostatOutlineRoundedIcon from '@iconify-icons/material-symbols/thermostat-outline-rounded'
@@ -92,6 +95,7 @@ import UploadOutlineRoundedIcon from '@iconify-icons/material-symbols/upload-out
 import VideocamOutlineRoundedIcon from '@iconify-icons/material-symbols/videocam-outline-rounded'
 import VisibilityOffOutlineRoundedIcon from '@iconify-icons/material-symbols/visibility-off-outline-rounded'
 import VisibilityOutlineRoundedIcon from '@iconify-icons/material-symbols/visibility-outline-rounded'
+import WalletOutlineRoundedIcon from '@iconify-icons/material-symbols/wallet-outline-rounded'
 import WarningOutlineRoundedIcon from '@iconify-icons/material-symbols/warning-outline-rounded'
 import WaterDropOutlineRoundedIcon from '@iconify-icons/material-symbols/water-drop-outline-rounded'
 import WorkOutlineRoundedIcon from '@iconify-icons/material-symbols/work-outline-rounded'
@@ -122,6 +126,7 @@ const icons: Record<string, unknown> = {
   'check-outline-rounded': CheckOutlineRoundedIcon,
   'chevron-left-outline-rounded': ChevronLeftOutlineRoundedIcon,
   'chevron-right-outline-rounded': ChevronRightOutlineRoundedIcon,
+  'circle': CircleIcon,
   'circle-outline-rounded': CircleOutlineRoundedIcon,
   'close-outline-rounded': CloseOutlineRoundedIcon,
   'content-copy-outline-rounded': ContentCopyOutlineRoundedIcon,
@@ -154,6 +159,7 @@ const icons: Record<string, unknown> = {
   'logout-outline-rounded': LogoutOutlineRoundedIcon,
   'mail-outline-rounded': MailOutlineRoundedIcon,
   'menu-outline-rounded': MenuOutlineRoundedIcon,
+  'mic-outline-rounded': MicOutlineRoundedIcon,
   'monitor-outline-rounded': MonitorOutlineRoundedIcon,
   'monitoring-outline-rounded': MonitoringOutlineRoundedIcon,
   'mood-outline-rounded': MoodOutlineRoundedIcon,
@@ -177,6 +183,7 @@ const icons: Record<string, unknown> = {
   'show-chart-outline-rounded': ShowChartOutlineRoundedIcon,
   'smartphone-outline': SmartphoneOutlineIcon,
   'star-outline-rounded': StarOutlineRoundedIcon,
+  'stop-rounded': StopRoundedIcon,
   'tag-outline-rounded': TagOutlineRoundedIcon,
   'target-outline-rounded': TargetOutlineRoundedIcon,
   'thermostat-outline-rounded': ThermostatOutlineRoundedIcon,
@@ -187,6 +194,7 @@ const icons: Record<string, unknown> = {
   'videocam-outline-rounded': VideocamOutlineRoundedIcon,
   'visibility-off-outline-rounded': VisibilityOffOutlineRoundedIcon,
   'visibility-outline-rounded': VisibilityOutlineRoundedIcon,
+  'wallet-outline-rounded': WalletOutlineRoundedIcon,
   'warning-outline-rounded': WarningOutlineRoundedIcon,
   'water-drop-outline-rounded': WaterDropOutlineRoundedIcon,
   'work-outline-rounded': WorkOutlineRoundedIcon,

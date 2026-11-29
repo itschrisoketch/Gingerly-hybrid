@@ -64,12 +64,12 @@ export const KIND: Record<
 > = {
   rent: {
     label: 'Rent',
-    icon: 'CreditCard',
+    icon: 'Wallet',
     dot: 'bg-accent',
     chip: 'bg-accent/10 text-accent',
   },
   visit: {
-    label: 'Contractor',
+    label: 'Technician',
     icon: 'Wrench',
     dot: 'bg-warning',
     chip: 'bg-warning/10 text-warning-text',
@@ -280,8 +280,11 @@ export function tenancyEvents(input: {
   jobs: { id: string; title: string; status: string; scheduledFor?: string; scheduledTime?: string; assignee?: string }[]
   /** Months of rent to project either side of the move-in/lease window. */
   dueDay?: number
+  /** What a period (YYYY-MM) actually costs, e.g. rent plus a quarterly
+   *  service charge. Defaults to `rent` every month. */
+  amountFor?: (period: string) => number
 }): CalendarEvent[] {
-  const { unit, property, rent, moveIn, leaseEnd, jobs, dueDay = 1 } = input
+  const { unit, property, rent, moveIn, leaseEnd, jobs, dueDay = 1, amountFor } = input
   const events: CalendarEvent[] = []
   const where = `${unit}, ${property}`
 
@@ -310,13 +313,14 @@ export function tenancyEvents(input: {
     const date = iso(y, m, dueDay)
     if (date > leaseEnd) break
     if (date >= moveIn) {
+      const amount = amountFor ? amountFor(date.slice(0, 7)) : rent
       events.push({
         id: `rent-${date}`,
         date,
         kind: 'rent',
-        title: 'Rent due',
+        title: amount > rent ? 'Rent and service charge due' : 'Rent due',
         detail: where,
-        amount: rent,
+        amount,
       })
     }
     m = m === 12 ? 1 : m + 1
@@ -329,7 +333,7 @@ export function tenancyEvents(input: {
       id: `visit-${j.id}`,
       date: j.scheduledFor,
       kind: 'visit',
-      title: j.assignee ? `${j.assignee} visiting` : 'Contractor visiting',
+      title: j.assignee ? `${j.assignee} visiting` : 'Technician visiting',
       detail: j.title,
       time: j.scheduledTime,
     })

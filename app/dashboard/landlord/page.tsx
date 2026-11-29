@@ -1,13 +1,11 @@
 import Link from 'next/link'
 import { Icon } from '@/components/ui/icon'
-import { SampleDataChip } from '@/components/dashboard/sample-data-notice'
 import { PortfolioBento } from '@/components/dashboard/portfolio-bento'
 import { DashboardMetrics } from '@/components/dashboard/dashboard-metrics'
 import { RecentTransactions } from '@/components/dashboard/recent-transactions'
 import { CollectionMixChart } from '@/components/dashboard/collection-mix-chart'
 import { formatKes } from '@/lib/format'
 import {
-  IS_SAMPLE_DATA,
   sampleCollection,
   sampleDailyInflow,
   sampleCollectionTrend,
@@ -41,7 +39,6 @@ export default function LandlordDashboard() {
         <div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <h1 className="text-2xl font-semibold tracking-tight text-foreground">Dashboard</h1>
-            {IS_SAMPLE_DATA ? <SampleDataChip /> : null}
           </div>
           {/* The one line of context that matters, stated once, rather than a
               panel of its own: what is still owed and how long is left. */}

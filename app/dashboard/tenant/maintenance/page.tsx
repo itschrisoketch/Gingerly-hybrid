@@ -1,10 +1,9 @@
 import { PageBanner } from '@/components/dashboard/page-banner'
-import { SampleDataChip } from '@/components/dashboard/sample-data-notice'
 import { StatTiles, type Figure } from '@/components/dashboard/stat-tiles'
 import { ReportIssue } from '@/components/dashboard/tenant/report-issue'
 import { TenantRequests } from '@/components/dashboard/tenant/tenant-requests'
+import { TechnicianFeedback } from '@/components/dashboard/tenant/technician-feedback'
 import { Icon } from '@/components/ui/icon'
-import { IS_SAMPLE_DATA } from '@/lib/dashboard/sample-data'
 import { daysBetween, formatFullDate, me, myJobs, tenancy } from '@/lib/dashboard/tenant-view'
 
 /**
@@ -15,7 +14,7 @@ import { daysBetween, formatFullDate, me, myJobs, tenancy } from '@/lib/dashboar
  *
  * The page this replaces was about a different building and different people:
  * jobs assigned to Mike Johnson, Sarah Davis and Lisa Chen, dated 2024, with
- * HVAC among the request types. The contractors in this product are Kenyan
+ * HVAC among the request types. The technicians in this product are Kenyan
  * firms, the jobs are Grace's own, and a Nairobi apartment has no central
  * heating to service.
  *
@@ -66,9 +65,6 @@ export default function TenantMaintenancePage() {
       <header>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">Maintenance</h1>
-          {IS_SAMPLE_DATA ? (
-            <SampleDataChip detail="These requests are placeholders for design review. No maintenance endpoint exists yet, so nothing can be reported from here and no contractor has really been booked." />
-          ) : null}
         </div>
         <p className="mt-1 text-sm text-muted-foreground">
           Everything raised on {me.unit}, {me.property} &middot;{' '}
@@ -92,14 +88,14 @@ export default function TenantMaintenancePage() {
       ) : live.length > 0 ? (
         <PageBanner
           id="maintenance-banner"
-          eyebrow="Waiting on a contractor"
+          eyebrow="Waiting on a technician"
           title={
             <>
               {live.length} {live.length === 1 ? 'request has' : 'requests have'} no visit booked
               yet
             </>
           }
-          description="Your agent assigns a contractor and books the day; you will see it here once they have."
+          description="Your agent assigns a technician or specialist and books the day; you will see it here once they have."
         />
       ) : (
         <PageBanner
@@ -119,8 +115,18 @@ export default function TenantMaintenancePage() {
       <StatTiles figures={figures} label="Your requests" id="maintenance-figures" />
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+        <div className="space-y-4 lg:col-span-2">
           <TenantRequests requests={jobs} />
+          <TechnicianFeedback
+            jobs={resolved
+              .filter((j) => j.assignee)
+              .map((j) => ({
+                id: j.id,
+                title: j.title,
+                technician: j.assignee!,
+                fixedLabel: formatFullDate(j.resolvedAt ?? j.raisedAt),
+              }))}
+          />
         </div>
         <div>
           <ReportIssue agentName={tenancy.agent.name} agentPhone={tenancy.agent.phone} />

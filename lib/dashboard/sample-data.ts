@@ -465,7 +465,7 @@ export type MaintenanceCategory =
   | 'security'
   | 'other'
 
-/** `open` has nobody on it yet; `scheduled` has a contractor and a date. */
+/** `open` has nobody on it yet; `scheduled` has a technician and a date. */
 export type MaintenanceStatus = 'open' | 'scheduled' | 'in_progress' | 'resolved'
 
 export type MaintenancePriority = 'urgent' | 'normal' | 'low'
@@ -484,14 +484,17 @@ export interface MaintenanceRequest {
   raisedAt: string
   /** ISO timestamp. Present only on `resolved`. */
   resolvedAt?: string
-  /** ISO date of the contractor's visit. Present once a job is `scheduled` or
+  /** ISO date of the technician's visit. Present once a job is `scheduled` or
    *  `in_progress` — which is what distinguishes those from `open`. */
   scheduledFor?: string
   /** 24-hour `HH:mm` slot for that visit. A booking with no time is not a
    *  booking anyone can keep. */
   scheduledTime?: string
-  /** The contractor. Absent while a job is still unassigned. */
+  /** The technician or specialist firm. Absent while a job is still unassigned. */
   assignee?: string
+  /** ISO timestamp the agent acknowledged the request. An `open` job with this
+   *  set has been seen but nobody is booked yet. */
+  acknowledgedAt?: string
   /** What the agent needs to know before picking up the phone. */
   note?: string
 }
@@ -512,7 +515,7 @@ export const sampleMaintenance: MaintenanceRequest[] = [
   // Two more for the signed-in tenant, so her own maintenance screen has a
   // live job and a history rather than a single resolved row. They show on the
   // agent's board too, which is the point: one dataset, two readings of it.
-  { id: 'mr21', title: 'Bedroom socket has stopped working', category: 'electrical', priority: 'normal', status: 'scheduled', tenant: 'Grace Wanjiku', unit: 'A2', property: 'Brookside Apartments', raisedAt: '2026-09-18T19:40:00Z', scheduledFor: '2026-09-24', scheduledTime: '10:00', assignee: 'Bright Spark Electrical', note: 'Two sockets on the same wall; the lights on that circuit are fine' },
+  { id: 'mr21', title: 'Bedroom socket has stopped working', category: 'electrical', priority: 'normal', status: 'scheduled', tenant: 'Grace Wanjiku', unit: 'A2', property: 'Brookside Apartments', raisedAt: '2026-09-18T19:40:00Z', acknowledgedAt: '2026-09-19T08:05:00Z', scheduledFor: '2026-09-24', scheduledTime: '10:00', assignee: 'Bright Spark Electrical', note: 'Two sockets on the same wall; the lights on that circuit are fine' },
   { id: 'mr22', title: 'Front door lock stiff to turn', category: 'security', priority: 'low', status: 'resolved', tenant: 'Grace Wanjiku', unit: 'A2', property: 'Brookside Apartments', raisedAt: '2026-03-05T07:15:00Z', resolvedAt: '2026-03-09T13:30:00Z', assignee: 'Fix-It Nairobi' },
   { id: 'mr1', title: 'Kitchen tap dripping continuously', category: 'plumbing', priority: 'normal', status: 'resolved', tenant: 'Grace Wanjiku', unit: 'A2', property: 'Brookside Apartments', raisedAt: '2026-08-14T08:20:00Z', resolvedAt: '2026-08-16T11:05:00Z', assignee: 'Otieno Plumbing' },
   { id: 'mr2', title: 'No hot water in the shower', category: 'heating', priority: 'urgent', status: 'in_progress', tenant: 'Peter Njoroge', unit: 'B4', property: 'Brookside Apartments', raisedAt: '2026-09-17T06:45:00Z', scheduledFor: '2026-09-22', scheduledTime: '09:00', assignee: 'Kamau Heating', note: 'Replacement element ordered, fitting Tuesday' },
@@ -930,6 +933,62 @@ export interface TenancyDetail {
   amenities: { name: string; access: string }[]
   /** Who to contact about the unit. */
   agent: { name: string; phone: string }
+  /**
+   * ISO 4217 code of the currency the tenancy agreement was signed in. Every
+   * amount on the tenant screens is formatted in this, never a hardcoded KES —
+   * a contract signed in USD must read in USD.
+   */
+  currency: string
+  /**
+   * Whether this tenancy has a signed lease at all. Most apartments on
+   * Gingerly are let month to month with no lease, so lease-only UI (the
+   * renewal reminder, lease dates) shows only where this is true.
+   */
+  hasLease: boolean
+  /**
+   * The service charge the contract adds to rent, if any, and how often it is
+   * billed. `startsOn` is the first period (YYYY-MM) it is charged in; it then
+   * repeats every month, quarter or year from there.
+   */
+  serviceCharge?: {
+    amount: number
+    frequency: 'monthly' | 'quarterly' | 'annually'
+    startsOn: string
+    /** What it pays for, in the tenant's words. */
+    covers: string
+  }
+  /**
+   * Utilities the landlord bills on top of rent and the service charge.
+   * `metered` ones are billed from meter readings (`utilityBills`), so their
+   * amount is only known once a period has been read; `fixed` ones are a set
+   * amount every month, quarter or year from `startsOn`.
+   */
+  utilities?: {
+    name: string
+    billing: 'metered' | 'fixed'
+    frequency: 'monthly' | 'quarterly' | 'annually'
+    /** First period (YYYY-MM) it is billed in. */
+    startsOn: string
+    /** Metered: the unit read, e.g. m³ or kWh, and the price per unit. */
+    unit?: string
+    rate?: number
+    /** Fixed: the amount per billing period. */
+    amount?: number
+  }[]
+  /**
+   * Metered utility bills, one per utility per period billed. Each bills the
+   * usage between two readings, so `amount` is `(current - previous) × rate`
+   * — checked by `pnpm verify:data`.
+   */
+  utilityBills?: {
+    utility: string
+    /** The period (YYYY-MM) the bill is added to. */
+    period: string
+    readOn: string
+    previous: number
+    current: number
+    amount: number
+  }[]
 }
 
 export const sampleTenancy: TenancyDetail = {
@@ -948,6 +1007,26 @@ export const sampleTenancy: TenancyDetail = {
     { name: 'Rooftop drying area', access: '6am – 8pm' },
   ],
   agent: { name: 'Mary Njoki', phone: '+254 711 402 118' },
+  currency: 'KES',
+  hasLease: true,
+  // Added to the contract from the October quarter, so the history below —
+  // which the landlord ledger also shows — stays rent-only and consistent.
+  serviceCharge: {
+    amount: 4_500,
+    frequency: 'quarterly',
+    startsOn: '2026-10',
+    covers: 'Security, garbage collection and common-area cleaning',
+  },
+  // Water is sub-metered per unit and billed monthly in arrears: September's
+  // usage, read on 30 September, is added to October's rent. Like the service
+  // charge it starts with the October period, so the history above stays
+  // rent-only and matches the landlord ledger.
+  utilities: [
+    { name: 'Water', billing: 'metered', frequency: 'monthly', startsOn: '2026-10', unit: 'm³', rate: 130 },
+  ],
+  utilityBills: [
+    { utility: 'Water', period: '2026-10', readOn: '2026-09-30', previous: 1204, current: 1218, amount: 1_820 },
+  ],
 }
 
 /**

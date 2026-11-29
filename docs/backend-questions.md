@@ -57,6 +57,26 @@ Note: `POST /auth/resend-verification-otp` replies
 `"Request successful. Check your email."` — but the spec says "SMS and email",
 and the endpoint keys on `msisdn`. Which channel actually delivers?
 
+**Update 2026-10-08 — SMS OTPs now arrive (4 digits), but submitting a correct
+one returns a 500.** Account `chrisoketchcon@gmail.com` received a code by SMS;
+`POST /auth/verify-account` with it returned
+`500 {"msg": "Something went wrong. Please try again later."}`, and the account
+is still inactive afterwards (`/auth/login` -> `"user account is inactive"`).
+A wrong code returns a clean `400 "Invalid OTP"`, and an unknown msisdn
+`400 "User not registered"`, so the crash is on the success path. An empty
+body `{}` also 500s instead of 400ing. **Please check the server logs for the
+exception at the time of the attempt** — the generic message hides it.
+
+**Update 2026-10-20 — OTP sending now fails with "OTP setup is not configured,
+please contact support".** This text is the backend's own (it is nowhere in the
+frontend; the UI only relays `msg`). SMS codes were arriving earlier this month,
+so the OTP/SMS provider configuration on the server appears to have been lost or
+changed — e.g. missing env vars (API key, sender ID) after a redeploy. Checking
+endpoints still respond normally: a wrong code gets `400 "Invalid OTP"` on
+`/auth/verify-account` and `400 "Wrong OTP submitted"` on
+`/auth/account-activation`. **Please restore the OTP provider config, then
+confirm whether the earlier verify-account 500 is still reproducible.**
+
 ## 3. Security — a full access token is issued pre-OTP on `/auth/forgot-password`
 
 That endpoint is unauthenticated and needs only a phone number, yet it returns
@@ -110,3 +130,62 @@ like the payments substrate — worth a walkthrough before we build against them
 One inactive customer on your dev database, from probing registration:
 `qa.probe.claude@example.com` / msisdn `254700000001`. Delete it whenever
 convenient — we have no endpoint to remove it ourselves.
+
+---
+
+## UPDATE 31 Oct 2026 — OTP verified working; activation step throws 500 (HARD BLOCKER)
+
+The JWT `sub` bug (blocker 1) is **fixed** — `sub` is now a string, and
+authenticated endpoints return 200 instead of 422.
+
+Signup is now blocked at exactly one place, isolated by controlled test:
+
+| Code submitted to `POST /auth/verify-account` | Result |
+|---|---|
+| Correct code (`217`, `4766` — delivered by email) | **500 "Account setup is not configured. Please contact support."** |
+| Wrong code (`123456`, `999888`) | 400 "Invalid OTP. Enter a valid OTP and try again" |
+
+A wrong code is rejected at OTP comparison (400). A **correct** code passes
+comparison and then crashes (500) on the account-setup step that follows. The
+account therefore never activates — `login` keeps returning
+`"user account is inactive"`.
+
+**Confirmed working:** registration, email OTP delivery (landed in spam),
+OTP validation. **Broken:** the activation/provisioning step after a valid OTP.
+
+Likely cause: a missing linked `account` record — profiles return
+`"account": null`. The verify handler probably dereferences it.
+
+Repro account: `iamchristoday@gmail.com` / msisdn `254711470099`
+(valid codes seen: `217`, `4766`). Please pull the server traceback for the
+500 on this request.
+
+Full chain: register ✅ → deliver code ✅ → validate code ✅ → activate ❌ 500 → login blocked.
+
+NOTE: delivered codes were 3–4 digits (`217`, `4766`); the frontend currently
+requires exactly 6 (lib/validations/auth.schema.ts). Confirm the real code
+length so the UI can be aligned.
+
+Test accounts left on dev DB for cleanup: qa.probe.claude@example.com,
+qa.fresh.1793470022@example.com, iamchristoday@gmail.com.
+
+## Tenant portal review (26 Nov 2026) — what the new tenant UI needs from the API
+
+The tenant screens were reworked from review feedback. Everything below is
+built in the UI on sample data and **says so on screen** ("not sent yet",
+"not active yet"). Each needs a backend owner before it can go live.
+
+| Feature | Where in the UI | What the API needs |
+|---|---|---|
+| **Sign in with Google / Apple** | `/login`, `/signup` (buttons exist, show "not available yet") | OAuth start + callback endpoints that return our usual `{ access: { token, refresh_token } }`, and a rule for linking to an existing account by email. **Coordinate with Markos** — already discussed with him. |
+| Password reset | `/forgot-password` (new, wired to live endpoints) | Nothing new, but confirm the field name of the token returned by `/auth/forgot-password` and `/forgot-password/verify` — the spec says "returns short-lived token" without naming it. The UI reads `token`, `access.token` or `data.token`. See also item 3 above. |
+| Contract currency | All tenant amounts | A `currency` (ISO 4217) on the tenancy/contract. The UI formats every tenant amount in it; today it is sample `KES`. |
+| Service charge | Dashboard, My Home, Payments, Calendar | `service_charge: { amount, frequency: monthly \| quarterly \| annually, starts_on }` on the contract, so the amount due can include it in the right months. |
+| **Utility billing** | Dashboard, My Home, Payments (new Utilities tab), Calendar | Utilities on the contract (`name`, `billing: metered \| fixed`, `frequency`, `starts_on`, and `unit` + `rate` or a fixed `amount`), plus meter readings per unit per period (`read_on`, `previous`, `current`, `amount`) so a bill can be added to the next rent. Sample: water, metered monthly at Ksh 130/m³. |
+| Has a lease | Dashboard lease tracker + pop-up, My Home lease tracker | A `has_lease` flag (most units have none) plus start/end dates when it does. |
+| Request progress | My Home, Maintenance | Statuses for **Open → Acknowledged → Expert notified → Expert sent → Resolved**. The current model has `open / scheduled / in_progress / resolved`; "Acknowledged" needs an `acknowledged_at`. |
+| Technician feedback | Maintenance → "Rate your technician" | `POST` feedback on a resolved job: rating (5-point, about the work) + optional comment. |
+| Auto-pay | Payments → Payment Methods | Enrol/cancel automatic collection (M-Pesa Ratiba standing order or card mandate) against a stored method and a collection day. |
+| Moving Out Notice | Payments → Moving Out | `POST` notice: move-out date (≥ notice period, 30 days in the UI), reason, forwarding contact. |
+| Request for Deposit | Payments → Moving Out (unlocks after notice) | `POST` refund request: M-Pesa number or bank + account. |
+| Receipts | Payment history hover → Documents | A receipts/documents store so "Download from Documents" has something to download. |

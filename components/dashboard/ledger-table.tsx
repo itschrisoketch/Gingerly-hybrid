@@ -7,6 +7,7 @@ import { StatusBadge, type StatusTone } from '@/components/ui/status-badge'
 import type { IconName } from '@/lib/icons/icon-map'
 import { cn } from '@/lib/utils'
 import { formatKes } from '@/lib/format'
+import { LedgerRowHint, type RowHint } from '@/components/dashboard/ledger-row-hint'
 import type { PaymentStatus, TxMethod } from '@/lib/dashboard/sample-data'
 
 /**
@@ -129,6 +130,8 @@ export function LedgerTable({
   formatWhen,
   empty,
   rowAction,
+  rowHint,
+  formatAmount = formatKes,
 }: {
   title: string
   description: string
@@ -146,6 +149,12 @@ export function LedgerTable({
   /** An optional control per row — a receipt, say. Omitted by callers that have
    *  nothing to offer, so no column appears where there is no action. */
   rowAction?: (row: LedgerRow) => React.ReactNode
+  /** A pop-up shown when a row is hovered — on the tenant side, where the
+   *  payment's receipt can be downloaded. Shown inline on a phone. */
+  rowHint?: (row: LedgerRow) => RowHint | null
+  /** Amounts in the screen's currency. Defaults to KES; tenant screens pass the
+   *  contract currency. */
+  formatAmount?: (amount: number) => string
 }) {
   return (
     <Card className="overflow-hidden">
@@ -168,7 +177,7 @@ export function LedgerTable({
       <CardContent className="px-2 pt-4 sm:px-6 sm:pt-6">
         {rows.length === 0 ? (
           <div className="flex flex-col items-center gap-2 px-6 py-12 text-center">
-            <Icon name="CreditCard" className="h-6 w-6 text-muted-foreground" />
+            <Icon name="Wallet" className="h-6 w-6 text-muted-foreground" />
             <p className="font-medium text-foreground">{empty.title}</p>
             <p className="max-w-[40ch] text-sm text-muted-foreground">{empty.detail}</p>
           </div>
@@ -201,11 +210,12 @@ export function LedgerTable({
                   </tr>
                 </thead>
                 <tbody>
-                  {rows.map((row) => (
-                    <tr
-                      key={row.id}
-                      className="border-b border-dashed border-border transition-colors last:border-b-0 hover:bg-muted/40"
-                    >
+                  {rows.map((row) => {
+                    const hint = rowHint?.(row) ?? null
+                    const rowClass =
+                      'border-b border-dashed border-border transition-colors last:border-b-0 hover:bg-muted/40'
+                    const cells = (
+                      <>
                       <th scope="row" className="py-3 pr-6 text-left font-normal">
                         <span className="block font-medium text-foreground">{row.primary}</span>
                         {row.secondary ? (
@@ -243,13 +253,23 @@ export function LedgerTable({
                             : 'text-foreground',
                         )}
                       >
-                        {formatKes(row.amount)}
+                        {formatAmount(row.amount)}
                       </td>
                       {rowAction ? (
                         <td className="py-3 pl-3 text-right">{rowAction(row)}</td>
                       ) : null}
-                    </tr>
-                  ))}
+                      </>
+                    )
+                    return hint ? (
+                      <LedgerRowHint key={row.id} hint={hint} className={cn(rowClass, 'cursor-default')}>
+                        {cells}
+                      </LedgerRowHint>
+                    ) : (
+                      <tr key={row.id} className={rowClass}>
+                        {cells}
+                      </tr>
+                    )
+                  })}
                 </tbody>
               </table>
             </div>
@@ -285,7 +305,7 @@ export function LedgerTable({
                           : 'text-foreground',
                       )}
                     >
-                      {formatKes(row.amount)}
+                      {formatAmount(row.amount)}
                     </p>
                   </div>
 
@@ -298,6 +318,18 @@ export function LedgerTable({
                   </div>
 
                   {row.note ? <p className="text-sm text-muted-foreground">{row.note}</p> : null}
+                  {(() => {
+                    const hint = rowHint?.(row)
+                    return hint ? (
+                      <Link
+                        href={hint.href}
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-accent"
+                      >
+                        <Icon name="Download" className="h-4 w-4" />
+                        {hint.hrefLabel}
+                      </Link>
+                    ) : null
+                  })()}
                   {rowAction ? <div className="pt-1">{rowAction(row)}</div> : null}
                 </li>
               ))}

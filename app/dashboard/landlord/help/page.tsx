@@ -1,9 +1,8 @@
 import { HelpPanel, type HelpTab } from '@/components/dashboard/help-panel'
 import { PageBanner } from '@/components/dashboard/page-banner'
-import { SampleDataChip } from '@/components/dashboard/sample-data-notice'
 import { StatTiles, type Figure } from '@/components/dashboard/stat-tiles'
 import { HELP_ANSWERS } from '@/lib/dashboard/help-content'
-import { IS_SAMPLE_DATA, sampleSupportCases } from '@/lib/dashboard/sample-data'
+import { sampleSupportCases } from '@/lib/dashboard/sample-data'
 
 /**
  * Help.
@@ -74,9 +73,6 @@ export default async function LandlordHelpPage({
       <header>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">Help</h1>
-          {IS_SAMPLE_DATA ? (
-            <SampleDataChip detail="The support cases and contact details on this page are placeholders — no support endpoint exists yet, so nothing here can be opened or replied to. The answers themselves are accurate." />
-          ) : null}
         </div>
         <p className="mt-1 text-sm text-muted-foreground">
           <span className="font-medium text-foreground tabular-nums">

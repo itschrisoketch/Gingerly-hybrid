@@ -16,6 +16,28 @@ export function formatKes(amount: number): string {
 }
 
 /**
+ * Any contract currency, no decimals — the tenant screens format every amount
+ * in the currency the tenancy was signed in rather than assuming KES.
+ * Formatters are cached per code; an unknown code falls back to the code
+ * itself in front of the number rather than throwing mid-render.
+ */
+const MONEY = new Map<string, Intl.NumberFormat>()
+
+export function formatMoney(amount: number, currency = 'KES'): string {
+  if (currency === 'KES') return KES.format(amount)
+  let f = MONEY.get(currency)
+  if (!f) {
+    try {
+      f = new Intl.NumberFormat('en-KE', { style: 'currency', currency, maximumFractionDigits: 0 })
+    } catch {
+      return `${currency} ${Math.round(amount).toLocaleString('en-KE')}`
+    }
+    MONEY.set(currency, f)
+  }
+  return f.format(amount)
+}
+
+/**
  * A short, human date: "9 Sep". The year is omitted deliberately — these appear
  * in dense rows about the current period, where the year is never in question.
  */
